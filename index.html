@@ -259,58 +259,160 @@
       margin-top: 4px;
     }
 
-    /* ── Skills ── */
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 20px;
+    /* ── Skills Matrix ── */
+    .skill-filters {
+      display: flex; gap: 8px; margin-bottom: 32px; flex-wrap: wrap;
     }
-    .skill-card {
-      background: var(--card-bg);
+    .filter-chip {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 6px 16px;
+      border-radius: 999px;
       border: 1px solid var(--card-border);
-      border-radius: 12px;
-      padding: 28px;
-      transition: transform .2s, box-shadow .2s, border-color .2s;
+      background: var(--card-bg);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all .2s;
+      user-select: none;
     }
-    .skill-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 8px 24px rgba(0,0,0,0.06);
-      border-color: var(--accent-light);
+    .filter-chip:hover { border-color: var(--accent); color: var(--text); }
+    .filter-chip.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
     }
-    .skill-icon {
-      font-size: 28px;
-      margin-bottom: 16px;
-      display: block;
+    .filter-chip .chip-count {
+      display: inline-block;
+      margin-left: 4px;
+      opacity: .7;
     }
-    .skill-card h3 {
-      font-size: 17px; font-weight: 600; color: var(--code);
-      margin-bottom: 8px;
+
+    .matrix-scroll {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 8px;
     }
-    .skill-card p { font-size: 14px; color: var(--text-muted); line-height: 1.6; }
-    .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
-    .skill-tag {
+    .matrix-scroll::-webkit-scrollbar { height: 6px; }
+    .matrix-scroll::-webkit-scrollbar-track { background: var(--bg-alt); border-radius: 3px; }
+    .matrix-scroll::-webkit-scrollbar-thumb { background: var(--card-border); border-radius: 3px; }
+
+    .skill-matrix {
+      min-width: 700px;
+      border-collapse: separate;
+      border-spacing: 0;
+      width: 100%;
+    }
+    .skill-matrix thead th {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-align: left;
+      padding: 0 16px 12px 0;
+      border-bottom: 2px solid var(--card-border);
+      position: sticky;
+      top: 0;
+      background: var(--bg-alt);
+      z-index: 2;
+    }
+    .skill-matrix thead th:first-child {
+      width: 180px;
+      min-width: 180px;
+      color: var(--text);
+      font-weight: 700;
+    }
+    .skill-matrix thead th .band-dot {
+      display: inline-block;
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+    .band-dot.expert { background: var(--accent); }
+    .band-dot.strong { background: var(--accent-light); }
+    .band-dot.working { background: var(--card-border); }
+
+    .skill-matrix tbody tr {
+      transition: background .15s;
+    }
+    .skill-matrix tbody tr:hover {
+      background: rgba(198,122,62,0.04);
+    }
+    .skill-matrix tbody td {
+      padding: 8px 0;
+      border-bottom: 1px solid var(--card-border);
+      vertical-align: middle;
+    }
+    .skill-matrix tbody tr:last-child td { border-bottom: none; }
+
+    .matrix-category {
       font-family: var(--font-mono);
       font-size: 11px;
-      padding: 4px 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      padding: 20px 16px 8px 0 !important;
+    }
+    .matrix-skill {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+    }
+    .matrix-cell {
+      padding-left: 16px !important;
+    }
+
+    .skill-dot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      cursor: default;
+      position: relative;
+      transition: transform .15s;
+    }
+    .skill-dot:hover { transform: scale(1.3); }
+    .skill-dot.expert { background: var(--accent); }
+    .skill-dot.strong { background: var(--accent-light); }
+    .skill-dot.working { background: var(--card-border); }
+
+    .skill-dot .tooltip {
+      position: absolute;
+      bottom: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--code);
+      color: #FFF8E7;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 6px 12px;
       border-radius: 6px;
-      background: var(--bg-alt);
-      color: var(--text-muted);
-      border: 1px solid var(--card-border);
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity .15s;
+      z-index: 10;
     }
-    .skill-meter {
-      height: 8px;
-      margin: 16px 0 14px;
-      border-radius: 999px;
-      background: var(--bg-alt);
-      border: 1px solid var(--card-border);
-      overflow: hidden;
+    .skill-dot .tooltip::after {
+      content: '';
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      border: 5px solid transparent;
+      border-top-color: var(--code);
     }
-    .skill-meter span {
-      display: block;
-      height: 100%;
-      width: var(--level);
-      border-radius: inherit;
-      background: linear-gradient(90deg, var(--accent), var(--accent-light));
+    .skill-dot:hover .tooltip { opacity: 1; }
+
+    .matrix-row.dimmed {
+      opacity: .2;
+      transition: opacity .25s;
+    }
+    .matrix-row.visible {
+      opacity: 1;
+      transition: opacity .25s;
     }
 
     /* ── Experience ── */
@@ -580,73 +682,27 @@
       <div class="reveal">
         <p class="section-label">02 — Skills</p>
       </div>
-      <div class="skills-grid">
-        <div class="skill-card reveal">
-          <span class="skill-icon">⚡</span>
-          <h3>Programming</h3>
-          <p>Daily languages for backend, data, automation, and tools.</p>
-          <div class="skill-meter" style="--level: 92%"><span></span></div>
-          <div class="skill-tags">
-            <span class="skill-tag">Python</span>
-            <span class="skill-tag">C#</span>
-            <span class="skill-tag">Go</span>
-            <span class="skill-tag">TypeScript</span>
-            <span class="skill-tag">sh</span>
-          </div>
-        </div>
-        <div class="skill-card reveal">
-          <span class="skill-icon">🏗️</span>
-          <h3>Backend & APIs</h3>
-          <p>Services, REST APIs, internal platforms, and developer tools.</p>
-          <div class="skill-meter" style="--level: 88%"><span></span></div>
-          <div class="skill-tags">
-            <span class="skill-tag">REST APIs</span>
-            <span class="skill-tag">.NET Core</span>
-            <span class="skill-tag">SQL Server</span>
-            <span class="skill-tag">PostgreSQL</span>
-            <span class="skill-tag">Redis</span>
-          </div>
-        </div>
-        <div class="skill-card reveal">
-          <span class="skill-icon">🌊</span>
-          <h3>Data Engineering</h3>
-          <p>Batch and stream pipelines, ETL/ELT, ingestion, and orchestration.</p>
-          <div class="skill-meter" style="--level: 94%"><span></span></div>
-          <div class="skill-tags">
-            <span class="skill-tag">Snowflake</span>
-            <span class="skill-tag">Databricks</span>
-            <span class="skill-tag">Airflow</span>
-            <span class="skill-tag">Spark</span>
-            <span class="skill-tag">PySpark</span>
-          </div>
-        </div>
-        <div class="skill-card reveal">
-          <span class="skill-icon">🚀</span>
-          <h3>Cloud & Operations</h3>
-          <p>Containerized systems, delivery automation, and production monitoring.</p>
-          <div class="skill-meter" style="--level: 82%"><span></span></div>
-          <div class="skill-tags">
-            <span class="skill-tag">AWS</span>
-            <span class="skill-tag">GCP</span>
-            <span class="skill-tag">Azure</span>
-            <span class="skill-tag">Docker</span>
-            <span class="skill-tag">Kubernetes</span>
-            <span class="skill-tag">CI/CD</span>
-          </div>
-        </div>
-        <div class="skill-card reveal">
-          <span class="skill-icon">🧭</span>
-          <h3>Engineering Style</h3>
-          <p>Lead, investigate, experiment, secure, document, and work async.</p>
-          <div class="skill-meter" style="--level: 86%"><span></span></div>
-          <div class="skill-tags">
-            <span class="skill-tag">Lead</span>
-            <span class="skill-tag">Detective</span>
-            <span class="skill-tag">Experimenter</span>
-            <span class="skill-tag">Security-first</span>
-            <span class="skill-tag">Async-minded</span>
-          </div>
-        </div>
+
+      <div class="skill-filters reveal" id="skill-filters">
+        <button class="filter-chip active" data-filter="all">All <span class="chip-count" id="count-all"></span></button>
+        <button class="filter-chip" data-filter="expert"><span class="band-dot expert"></span> Expert <span class="chip-count" id="count-expert"></span></button>
+        <button class="filter-chip" data-filter="strong"><span class="band-dot strong"></span> Strong <span class="chip-count" id="count-strong"></span></button>
+        <button class="filter-chip" data-filter="working"><span class="band-dot working"></span> Working <span class="chip-count" id="count-working"></span></button>
+      </div>
+
+      <div class="matrix-scroll reveal">
+        <table class="skill-matrix">
+          <thead>
+            <tr>
+              <th>Skill</th>
+              <th><span class="band-dot expert"></span>Expert</th>
+              <th><span class="band-dot strong"></span>Strong</th>
+              <th><span class="band-dot working"></span>Working</th>
+            </tr>
+          </thead>
+          <tbody id="matrix-body">
+          </tbody>
+        </table>
       </div>
     </div>
   </section>
@@ -827,20 +883,184 @@
   </footer>
 
   <script>
-    // Cursor glow
+    // ── Skill Matrix Data ──
+    const SKILL_DATA = [
+      {
+        category: 'Core / Languages',
+        skills: [
+          { name: 'Python', band: 'expert', tip: '10+ yrs — daily for data, backend, AI, automation' },
+          { name: 'Shell/CLI', band: 'expert', tip: 'tmux, Neovim, CI/CD — live in terminals' },
+          { name: 'C#', band: 'strong', tip: '.NET Core APIs, optimization at Invent.ai' },
+          { name: 'Go', band: 'strong', tip: 'Production services, tooling' },
+          { name: 'TypeScript', band: 'strong', tip: 'Pi extensions, web tooling' },
+        ]
+      },
+      {
+        category: 'Data Engineering',
+        skills: [
+          { name: 'SQL', band: 'expert', tip: 'Core of every pipeline — complex queries, optimization' },
+          { name: 'Snowflake', band: 'expert', tip: '3 certs (Core+Architect+DE) — production at BlueCloud' },
+          { name: 'Airflow', band: 'expert', tip: 'Production orchestration — Apache contributor' },
+          { name: 'Spark / PySpark', band: 'expert', tip: 'Retail-scale ETL, batch processing at Invent.ai' },
+          { name: 'Databricks', band: 'strong', tip: 'Lakehouse platform, Spark workloads' },
+          { name: 'Data Modeling', band: 'strong', tip: 'Warehouse design, schema architecture' },
+          { name: 'MySQL', band: 'strong', tip: 'Source systems — ingestion into Snowflake' },
+          { name: 'PostgreSQL', band: 'strong', tip: 'Production databases, REST API backends' },
+          { name: 'SQL Server', band: 'strong', tip: 'Enterprise data at Invent.ai' },
+          { name: 'ETL/ELT Design', band: 'strong', tip: 'Pipeline architecture, ingestion flows' },
+          { name: 'dbt', band: 'working', tip: 'Data transformations, Snowflake companion' },
+          { name: 'Kafka', band: 'working', tip: 'Streaming pipelines, event-driven systems' },
+        ]
+      },
+      {
+        category: 'AI / ML',
+        skills: [
+          { name: 'LLM APIs', band: 'expert', tip: 'OpenAI, Anthropic, Gemini — production integrations' },
+          { name: 'AI Tooling / CLI', band: 'expert', tip: 'Gemini CLI, opencode contributor' },
+          { name: 'RAG Pipelines', band: 'strong', tip: 'Retrieval-augmented generation, vector search' },
+          { name: 'Prompt Engineering', band: 'strong', tip: 'System design, evaluation, iteration' },
+          { name: 'AI Agent Development', band: 'strong', tip: 'Autonomous agents, tool-use patterns' },
+          { name: 'Vector Databases', band: 'strong', tip: 'Embeddings, semantic search' },
+        ]
+      },
+      {
+        category: 'Backend & APIs',
+        skills: [
+          { name: 'Python (backends)', band: 'expert', tip: 'FastAPI, Flask, internal libraries' },
+          { name: 'Redis', band: 'expert', tip: 'Caching, session management, queues' },
+          { name: 'REST API Design', band: 'strong', tip: 'Service architecture, versioning' },
+          { name: '.NET Core', band: 'strong', tip: 'ASP.NET, enterprise backends' },
+          { name: 'GraphQL', band: 'working', tip: 'Schema design, queries' },
+          { name: 'gRPC', band: 'working', tip: 'Service-to-service communication' },
+        ]
+      },
+      {
+        category: 'Cloud & Infrastructure',
+        skills: [
+          { name: 'AWS', band: 'expert', tip: 'Primary cloud — EC2, S3, Lambda, RDS' },
+          { name: 'Docker', band: 'expert', tip: 'Containerized services, dev environments' },
+          { name: 'Kubernetes', band: 'expert', tip: 'Production orchestration, deployments' },
+          { name: 'CI/CD', band: 'expert', tip: 'GitHub Actions, delivery automation' },
+          { name: 'GCP', band: 'strong', tip: 'Secondary cloud — BigQuery, GKE' },
+          { name: 'Azure', band: 'strong', tip: 'Enterprise cloud, DevOps' },
+          { name: 'Terraform / IaC', band: 'strong', tip: 'Infrastructure as code, provisioning' },
+          { name: 'Monitoring', band: 'strong', tip: 'Elasticsearch, Kibana, Datadog, Grafana' },
+          { name: 'Unix-like Systems', band: 'strong', tip: 'Linux servers, system administration' },
+        ]
+      },
+      {
+        category: 'Practices & Engineering',
+        skills: [
+          { name: 'System Design', band: 'expert', tip: 'Architecture, scalability, trade-offs' },
+          { name: 'Debugging & Root Cause', band: 'expert', tip: 'Production incidents, detective work' },
+          { name: 'Async & Remote Work', band: 'expert', tip: 'Distributed teams, documentation-first' },
+          { name: 'Developer Tooling', band: 'expert', tip: 'CLI mastery, Neovim, automation' },
+          { name: 'Security & Reliability', band: 'strong', tip: 'Secure-by-default, production hardening' },
+          { name: 'Technical Writing', band: 'strong', tip: 'Docs, specs, runbooks' },
+        ]
+      },
+      {
+        category: 'Leadership',
+        skills: [
+          { name: 'Team Leadership', band: 'expert', tip: 'Data Eng lead at BlueCloud — 1:1s, growth' },
+          { name: 'Scrum / Agile', band: 'expert', tip: 'Sprint planning, ceremonies, execution' },
+          { name: 'Architecture Decisions', band: 'expert', tip: 'Technical direction, trade-off analysis' },
+          { name: 'Technical Mentoring', band: 'strong', tip: 'Code review, pairing, upskilling' },
+          { name: 'Stakeholder Communication', band: 'strong', tip: 'Technical ↔ business bridge' },
+        ]
+      },
+    ];
+
+    // ── Render Matrix ──
+    const BANDS = ['expert', 'strong', 'working'];
+    const tbody = document.getElementById('matrix-body');
+    const counts = { all: 0, expert: 0, strong: 0, working: 0 };
+
+    SKILL_DATA.forEach(group => {
+      // Category header row
+      const catRow = document.createElement('tr');
+      catRow.className = 'matrix-row matrix-category-row visible';
+      catRow.innerHTML = `<td class="matrix-category" colspan="4">${group.category}</td>`;
+      tbody.appendChild(catRow);
+
+      group.skills.forEach(skill => {
+        counts.all++;
+        counts[skill.band]++;
+        const row = document.createElement('tr');
+        row.className = 'matrix-row visible';
+        row.dataset.band = skill.band;
+
+        const cells = BANDS.map(b => {
+          if (b === skill.band) {
+            return `<td class="matrix-cell"><span class="skill-dot ${b}"><span class="tooltip">${skill.tip}</span></span></td>`;
+          }
+          return `<td class="matrix-cell"></td>`;
+        });
+
+        row.innerHTML = `<td class="matrix-skill">${skill.name}</td>${cells.join('')}`;
+        tbody.appendChild(row);
+      });
+    });
+
+    // ── Update Counts ──
+    document.getElementById('count-all').textContent = counts.all;
+    document.getElementById('count-expert').textContent = counts.expert;
+    document.getElementById('count-strong').textContent = counts.strong;
+    document.getElementById('count-working').textContent = counts.working;
+
+    // ── Filter Chips ──
+    const chips = document.querySelectorAll('.filter-chip');
+    const rows = document.querySelectorAll('.matrix-row');
+
+    chips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        chips.forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        const filter = chip.dataset.filter;
+
+        rows.forEach(row => {
+          if (row.classList.contains('matrix-category-row')) {
+            // Show category header if any visible skill follows it
+            if (filter === 'all') {
+              row.style.display = '';
+            } else {
+              // Check if any sibling skill row matches
+              const nextSiblings = [];
+              let sib = row.nextElementSibling;
+              while (sib && !sib.classList.contains('matrix-category-row')) {
+                nextSiblings.push(sib);
+                sib = sib.nextElementSibling;
+              }
+              const hasVisible = nextSiblings.some(s => s.dataset.band === filter);
+              row.style.display = hasVisible ? '' : 'none';
+            }
+            return;
+          }
+          if (filter === 'all' || row.dataset.band === filter) {
+            row.classList.remove('dimmed');
+            row.classList.add('visible');
+          } else {
+            row.classList.remove('visible');
+            row.classList.add('dimmed');
+          }
+        });
+      });
+    });
+
+    // ── Cursor glow ──
     const glow = document.getElementById('cursor-glow');
     document.addEventListener('mousemove', e => {
       glow.style.left = e.clientX + 'px';
       glow.style.top = e.clientY + 'px';
     });
 
-    // Nav shadow on scroll
+    // ── Nav shadow on scroll ──
     const nav = document.querySelector('nav');
     window.addEventListener('scroll', () => {
       nav.classList.toggle('scrolled', window.scrollY > 10);
     });
 
-    // Scroll reveal
+    // ── Scroll reveal ──
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -851,7 +1071,7 @@
 
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-    // Footer year
+    // ── Footer year ──
     document.getElementById('year').textContent = new Date().getFullYear();
   </script>
 </body>
