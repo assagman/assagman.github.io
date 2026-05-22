@@ -261,12 +261,12 @@
 
     /* ── Skills Matrix ── */
     .skill-filters {
-      display: flex; gap: 8px; margin-bottom: 32px; flex-wrap: wrap;
+      display: flex; gap: 6px; margin-bottom: 24px; flex-wrap: wrap;
     }
     .filter-chip {
       font-family: var(--font-mono);
-      font-size: 12px;
-      padding: 6px 16px;
+      font-size: 11px;
+      padding: 5px 14px;
       border-radius: 999px;
       border: 1px solid var(--card-border);
       background: var(--card-bg);
@@ -304,11 +304,11 @@
     }
     .skill-matrix thead th {
       font-family: var(--font-mono);
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 600;
       color: var(--text-muted);
       text-align: left;
-      padding: 0 16px 12px 0;
+      padding: 0 14px 10px 0;
       border-bottom: 2px solid var(--card-border);
       position: sticky;
       top: 0;
@@ -316,8 +316,8 @@
       z-index: 2;
     }
     .skill-matrix thead th:first-child {
-      width: 180px;
-      min-width: 180px;
+      width: 200px;
+      min-width: 200px;
       color: var(--text);
       font-weight: 700;
     }
@@ -339,7 +339,7 @@
       background: rgba(198,122,62,0.04);
     }
     .skill-matrix tbody td {
-      padding: 8px 0;
+      padding: 5px 0;
       border-bottom: 1px solid var(--card-border);
       vertical-align: middle;
     }
@@ -352,22 +352,31 @@
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--accent);
-      padding: 20px 16px 8px 0 !important;
+      padding: 14px 14px 4px 0 !important;
     }
     .matrix-skill {
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 500;
       color: var(--text);
     }
+    .matrix-skill .skill-detail {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-muted);
+      font-weight: 400;
+      margin-top: 1px;
+      line-height: 1.3;
+    }
     .matrix-cell {
-      padding-left: 16px !important;
+      padding-left: 14px !important;
     }
 
     .skill-dot {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 20px; height: 20px;
+      width: 16px; height: 16px;
       border-radius: 50%;
       cursor: default;
       position: relative;
@@ -380,15 +389,15 @@
 
     .skill-dot .tooltip {
       position: absolute;
-      bottom: calc(100% + 8px);
+      bottom: calc(100% + 6px);
       left: 50%;
       transform: translateX(-50%);
       background: var(--code);
       color: #FFF8E7;
       font-family: var(--font-mono);
-      font-size: 11px;
-      padding: 6px 12px;
-      border-radius: 6px;
+      font-size: 10px;
+      padding: 5px 10px;
+      border-radius: 5px;
       white-space: nowrap;
       pointer-events: none;
       opacity: 0;
@@ -401,7 +410,7 @@
       top: 100%;
       left: 50%;
       transform: translateX(-50%);
-      border: 5px solid transparent;
+      border: 4px solid transparent;
       border-top-color: var(--code);
     }
     .skill-dot:hover .tooltip { opacity: 1; }
@@ -886,87 +895,63 @@
     // ── Skill Matrix Data ──
     const SKILL_DATA = [
       {
-        category: 'Core / Languages',
+        category: 'Core',
         skills: [
-          { name: 'Python', band: 'expert', tip: '10+ yrs — daily for data, backend, AI, automation' },
-          { name: 'Shell/CLI', band: 'expert', tip: 'tmux, Neovim, CI/CD — live in terminals' },
-          { name: 'C#', band: 'strong', tip: '.NET Core APIs, optimization at Invent.ai' },
-          { name: 'Go', band: 'strong', tip: 'Production services, tooling' },
-          { name: 'TypeScript', band: 'strong', tip: 'Pi extensions, web tooling' },
+          { name: 'Python', detail: 'data, backend, AI, automation', band: 'expert', tip: '10+ yrs — daily across every layer' },
+          { name: 'Shell / CLI', detail: 'tmux, Neovim, CI/CD', band: 'expert', tip: 'live in terminals, automation-first' },
+          { name: 'C# · Go · TypeScript', detail: 'production across services', band: 'strong', tip: 'backend, tooling, web — solid production use' },
         ]
       },
       {
-        category: 'Data Engineering',
+        category: 'Data',
         skills: [
-          { name: 'SQL', band: 'expert', tip: 'Core of every pipeline — complex queries, optimization' },
-          { name: 'Snowflake', band: 'expert', tip: '3 certs (Core+Architect+DE) — production at BlueCloud' },
-          { name: 'Airflow', band: 'expert', tip: 'Production orchestration — Apache contributor' },
-          { name: 'Spark / PySpark', band: 'expert', tip: 'Retail-scale ETL, batch processing at Invent.ai' },
-          { name: 'Databricks', band: 'strong', tip: 'Lakehouse platform, Spark workloads' },
-          { name: 'Data Modeling', band: 'strong', tip: 'Warehouse design, schema architecture' },
-          { name: 'MySQL', band: 'strong', tip: 'Source systems — ingestion into Snowflake' },
-          { name: 'PostgreSQL', band: 'strong', tip: 'Production databases, REST API backends' },
-          { name: 'SQL Server', band: 'strong', tip: 'Enterprise data at Invent.ai' },
-          { name: 'ETL/ELT Design', band: 'strong', tip: 'Pipeline architecture, ingestion flows' },
-          { name: 'dbt', band: 'working', tip: 'Data transformations, Snowflake companion' },
-          { name: 'Kafka', band: 'working', tip: 'Streaming pipelines, event-driven systems' },
+          { name: 'SQL', detail: 'core of every pipeline', band: 'expert', tip: 'complex queries, optimization, the real foundation' },
+          { name: 'Snowflake', detail: '3 certs, production at BlueCloud', band: 'expert', tip: 'Core + Architect + Data Engineer Advanced' },
+          { name: 'Airflow', detail: 'Apache contributor', band: 'expert', tip: 'production orchestration, upstream PRs' },
+          { name: 'Distributed Processing', detail: 'Spark, PySpark, Databricks, EMR', band: 'strong', tip: 'retail-scale ETL, batch & stream' },
+          { name: 'RDBMS', detail: 'PostgreSQL, MySQL, SQL Server', band: 'strong', tip: 'enterprise databases, ingestion, API backends' },
         ]
       },
       {
-        category: 'AI / ML',
+        category: 'AI',
         skills: [
-          { name: 'LLM APIs', band: 'expert', tip: 'OpenAI, Anthropic, Gemini — production integrations' },
-          { name: 'AI Tooling / CLI', band: 'expert', tip: 'Gemini CLI, opencode contributor' },
-          { name: 'RAG Pipelines', band: 'strong', tip: 'Retrieval-augmented generation, vector search' },
-          { name: 'Prompt Engineering', band: 'strong', tip: 'System design, evaluation, iteration' },
-          { name: 'AI Agent Development', band: 'strong', tip: 'Autonomous agents, tool-use patterns' },
-          { name: 'Vector Databases', band: 'strong', tip: 'Embeddings, semantic search' },
+          { name: 'LLM APIs', detail: 'OpenAI, Anthropic, Gemini', band: 'expert', tip: 'production integrations, prompt design' },
+          { name: 'AI Tooling', detail: 'pi, opencode, Codex, Claude Code, Cursor', band: 'expert', tip: 'contributor, daily driver, tool evaluator' },
+          { name: 'AI Systems', detail: 'RAG, agents, context engineering, memory', band: 'strong', tip: 'vector search, tool-use patterns, evaluation' },
         ]
       },
       {
-        category: 'Backend & APIs',
+        category: 'Backend',
         skills: [
-          { name: 'Python (backends)', band: 'expert', tip: 'FastAPI, Flask, internal libraries' },
-          { name: 'Redis', band: 'expert', tip: 'Caching, session management, queues' },
-          { name: 'REST API Design', band: 'strong', tip: 'Service architecture, versioning' },
-          { name: '.NET Core', band: 'strong', tip: 'ASP.NET, enterprise backends' },
-          { name: 'GraphQL', band: 'working', tip: 'Schema design, queries' },
-          { name: 'gRPC', band: 'working', tip: 'Service-to-service communication' },
+          { name: 'Python Backends', detail: 'FastAPI, Flask, internal libs', band: 'expert', tip: 'services, libraries, data APIs' },
+          { name: 'REST & Services', detail: 'architecture, infra, auth, .NET Core', band: 'strong', tip: 'service design, enterprise APIs' },
+          { name: 'Query APIs', detail: 'GraphQL, gRPC', band: 'working', tip: 'schema design, service-to-service' },
         ]
       },
       {
-        category: 'Cloud & Infrastructure',
+        category: 'Cloud & Infra',
         skills: [
-          { name: 'AWS', band: 'expert', tip: 'Primary cloud — EC2, S3, Lambda, RDS' },
-          { name: 'Docker', band: 'expert', tip: 'Containerized services, dev environments' },
-          { name: 'Kubernetes', band: 'expert', tip: 'Production orchestration, deployments' },
-          { name: 'CI/CD', band: 'expert', tip: 'GitHub Actions, delivery automation' },
-          { name: 'GCP', band: 'strong', tip: 'Secondary cloud — BigQuery, GKE' },
-          { name: 'Azure', band: 'strong', tip: 'Enterprise cloud, DevOps' },
-          { name: 'Terraform / IaC', band: 'strong', tip: 'Infrastructure as code, provisioning' },
-          { name: 'Monitoring', band: 'strong', tip: 'Elasticsearch, Kibana, Datadog, Grafana' },
-          { name: 'Unix-like Systems', band: 'strong', tip: 'Linux servers, system administration' },
+          { name: 'AWS', detail: 'primary cloud, production workloads', band: 'expert', tip: 'EC2, S3, Lambda, RDS — daily driver' },
+          { name: 'Containers & Orchestration', detail: 'Docker, Kubernetes, CI/CD', band: 'expert', tip: 'containerized services, delivery automation' },
+          { name: 'Multi-Cloud', detail: 'GCP, Azure, Cloudflare', band: 'strong', tip: 'storage, DB, secrets, compute across providers' },
+          { name: 'IaC & Observability', detail: 'Terraform, Datadog, Grafana', band: 'strong', tip: 'infrastructure as code, monitoring stack' },
         ]
       },
       {
-        category: 'Practices & Engineering',
+        category: 'Practices',
         skills: [
-          { name: 'System Design', band: 'expert', tip: 'Architecture, scalability, trade-offs' },
-          { name: 'Debugging & Root Cause', band: 'expert', tip: 'Production incidents, detective work' },
-          { name: 'Async & Remote Work', band: 'expert', tip: 'Distributed teams, documentation-first' },
-          { name: 'Developer Tooling', band: 'expert', tip: 'CLI mastery, Neovim, automation' },
-          { name: 'Security & Reliability', band: 'strong', tip: 'Secure-by-default, production hardening' },
-          { name: 'Technical Writing', band: 'strong', tip: 'Docs, specs, runbooks' },
+          { name: 'System Design', detail: 'architecture, scalability', band: 'expert', tip: 'trade-off analysis, system-level thinking' },
+          { name: 'Debugging', detail: 'root cause, production incidents', band: 'expert', tip: 'detective work, systematic investigation' },
+          { name: 'Async & Remote', detail: 'distributed teams, doc-first', band: 'expert', tip: 'timezones, async communication, written culture' },
+          { name: 'Security & Writing', detail: 'secure-by-default, specs, runbooks', band: 'strong', tip: 'production hardening, technical docs' },
         ]
       },
       {
         category: 'Leadership',
         skills: [
-          { name: 'Team Leadership', band: 'expert', tip: 'Data Eng lead at BlueCloud — 1:1s, growth' },
-          { name: 'Scrum / Agile', band: 'expert', tip: 'Sprint planning, ceremonies, execution' },
-          { name: 'Architecture Decisions', band: 'expert', tip: 'Technical direction, trade-off analysis' },
-          { name: 'Technical Mentoring', band: 'strong', tip: 'Code review, pairing, upskilling' },
-          { name: 'Stakeholder Communication', band: 'strong', tip: 'Technical ↔ business bridge' },
+          { name: 'Engineering Leadership', detail: '~10 engineers, junior → senior', band: 'expert', tip: '1:1s, growth, delegation, team health' },
+          { name: 'End-to-End Delivery', detail: 'analysis → planning → execution', band: 'expert', tip: 'stakeholder sync, planning to production' },
+          { name: 'Mentoring & Communication', detail: 'technical ↔ business bridge', band: 'strong', tip: 'code review, pairing, stakeholder alignment' },
         ]
       },
     ];
@@ -997,7 +982,8 @@
           return `<td class="matrix-cell"></td>`;
         });
 
-        row.innerHTML = `<td class="matrix-skill">${skill.name}</td>${cells.join('')}`;
+        const detailHtml = skill.detail ? `<span class="skill-detail">${skill.detail}</span>` : '';
+        row.innerHTML = `<td class="matrix-skill">${skill.name}${detailHtml}</td>${cells.join('')}`;
         tbody.appendChild(row);
       });
     });
