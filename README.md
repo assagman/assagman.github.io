@@ -21,6 +21,7 @@ Run once after cloning to activate the repository's `.githooks/`:
 
 Hooks enforce `.githooks/GIT_CONVENTION.md` (Conventional Commits with a
 body, single `Signed-off-by`, and signed commits via `git commit -S`). Required
-local tools: `gitleaks`, `markdownlint-cli2` (plus `node`), `actionlint`,
-`zizmor`, `semgrep` (on scripts/`.cjs`), `lizard` (on `.cjs`/code), and
-`osv-scanner` (when lockfiles exist). Never bypass hooks with `--no-verify`.
+local tools: `gitleaks`, `markdownlint-cli2` (plus `node`), `yamllint`,
+`taplo`, `actionlint`, `zizmor`, `osv-scanner` (when lockfiles exist),
+`semgrep` (on scripts/`.cjs`), `bandit` (on Python), `lizard` (on
+`.cjs`/code), and `jscpd`. Never bypass hooks with `--no-verify`.
